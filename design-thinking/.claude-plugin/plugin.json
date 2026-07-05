@@ -1,0 +1,13 @@
+{
+  "name": "design-thinking",
+  "version": "1.0.0",
+  "description": "Design-thinking pipeline for UX/UI decisions: Context, Frame, Diverge, Simulate, Crit, Decide. Produces Decision Records where the evidence-cited WHY is the core artifact, kept consistent via a per-project decision ledger.",
+  "author": {
+    "name": "Rafael Coutinho",
+    "url": "https://github.com/c0utin"
+  },
+  "homepage": "https://github.com/c0utin/design-thinking",
+  "repository": "https://github.com/c0utin/design-thinking",
+  "license": "MIT",
+  "keywords": ["design-thinking", "ux", "ui", "decisions", "decision-records", "wireframes", "heuristics", "double-diamond"]
+}

@@ -1,0 +1,80 @@
+/* ============================================================
+   wireframe-base.css — grayscale low-fi kit for option previews
+   Inline this file IN FULL into every preview HTML.
+   Deliberately ugly-neutral: the user must react to STRUCTURE,
+   not styling. No brand colors, no webfonts, no polish.
+   ============================================================ */
+
+:root {
+  --wf-bg: #f4f4f4;      /* page behind frames        */
+  --wf-screen: #ffffff;  /* device screen             */
+  --wf-line: #9a9a9a;    /* borders                   */
+  --wf-fill: #e2e2e2;    /* placeholder blocks        */
+  --wf-fill-dark: #c6c6c6; /* emphasized placeholder  */
+  --wf-ink: #3a3a3a;     /* labels                    */
+  --wf-note: #6b6b6b;    /* annotations               */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--wf-bg);
+  color: var(--wf-ink);
+  font-family: ui-monospace, "Cascadia Mono", "Courier New", monospace;
+  font-size: 13px;
+  padding: 32px;
+}
+
+/* --- Comparison layout: one .wf-option per candidate ------- */
+.wf-compare { display: flex; flex-wrap: wrap; gap: 40px; justify-content: center; align-items: flex-start; }
+.wf-option { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+.wf-option > h2 { font-size: 14px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+
+/* --- Device frames ------------------------------------------ */
+.wf-frame { background: var(--wf-screen); border: 2px solid var(--wf-ink); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; position: relative; }
+.wf-frame.wf-phone   { width: 320px; height: 640px; }
+.wf-frame.wf-tablet  { width: 560px; height: 420px; }
+.wf-frame.wf-desktop { width: 720px; height: 460px; border-radius: 6px; }
+
+/* --- Structural regions ------------------------------------- */
+.wf-topbar  { flex: 0 0 48px; border-bottom: 1.5px solid var(--wf-line); display: flex; align-items: center; gap: 10px; padding: 0 12px; }
+.wf-tabbar  { flex: 0 0 56px; border-top: 1.5px solid var(--wf-line); display: flex; margin-top: auto; }
+.wf-tab     { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 10px; color: var(--wf-note); }
+.wf-tab.wf-active { color: var(--wf-ink); font-weight: 700; }
+.wf-tab .wf-icon { width: 20px; height: 20px; }
+.wf-sidebar { flex: 0 0 160px; border-right: 1.5px solid var(--wf-line); padding: 12px 10px; display: flex; flex-direction: column; gap: 8px; }
+.wf-row     { display: flex; flex: 1; min-height: 0; }
+.wf-body    { flex: 1; padding: 14px; display: flex; flex-direction: column; gap: 10px; overflow: hidden; }
+
+/* --- Placeholder atoms --------------------------------------- */
+.wf-icon   { width: 24px; height: 24px; border: 1.5px solid var(--wf-line); border-radius: 4px; background: var(--wf-fill); flex: 0 0 auto; }
+.wf-avatar { width: 28px; height: 28px; border: 1.5px solid var(--wf-line); border-radius: 50%; background: var(--wf-fill); flex: 0 0 auto; }
+.wf-burger { width: 24px; height: 24px; flex: 0 0 auto; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+.wf-burger i { display: block; height: 2.5px; background: var(--wf-ink); border-radius: 2px; }
+
+/* Text placeholders: gray bars, never lorem ipsum */
+.wf-bar    { height: 10px; border-radius: 5px; background: var(--wf-fill-dark); }
+.wf-bar.wf-w25 { width: 25%; } .wf-bar.wf-w40 { width: 40%; }
+.wf-bar.wf-w60 { width: 60%; } .wf-bar.wf-w80 { width: 80%; } .wf-bar.wf-w100 { width: 100%; }
+.wf-bar.wf-thin { height: 6px; background: var(--wf-fill); }
+
+.wf-block  { background: var(--wf-fill); border: 1.5px dashed var(--wf-line); border-radius: 6px; min-height: 60px; display: flex; align-items: center; justify-content: center; color: var(--wf-note); font-size: 11px; }
+.wf-block.wf-tall { min-height: 140px; }
+.wf-card   { border: 1.5px solid var(--wf-line); border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.wf-button { border: 1.5px solid var(--wf-ink); border-radius: 6px; padding: 8px 14px; font-size: 11px; font-weight: 700; text-align: center; align-self: flex-start; }
+.wf-button.wf-primary { background: var(--wf-fill-dark); }
+.wf-fab    { position: absolute; right: 16px; bottom: 72px; width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--wf-ink); background: var(--wf-fill-dark); display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; }
+
+/* --- Overlays (modal / sheet / drawer) ------------------------ */
+.wf-scrim  { position: absolute; inset: 0; background: rgba(60,60,60,0.35); display: flex; align-items: center; justify-content: center; }
+.wf-modal  { background: var(--wf-screen); border: 2px solid var(--wf-ink); border-radius: 10px; width: 78%; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.wf-sheet  { position: absolute; left: 0; right: 0; bottom: 0; background: var(--wf-screen); border: 2px solid var(--wf-ink); border-bottom: none; border-radius: 14px 14px 0 0; height: 45%; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.wf-drawer { position: absolute; top: 0; bottom: 0; left: 0; width: 70%; background: var(--wf-screen); border-right: 2px solid var(--wf-ink); padding: 14px 12px; display: flex; flex-direction: column; gap: 10px; }
+
+/* --- Annotations: encouraged — they carry the WHY ------------- */
+.wf-note   { color: var(--wf-note); font-size: 11px; font-style: italic; max-width: 320px; line-height: 1.5; }
+.wf-note::before { content: "· "; }
+.wf-callout { border-left: 3px solid var(--wf-ink); padding-left: 8px; }
+.wf-flag   { display: inline-block; border: 1.5px solid var(--wf-ink); border-radius: 4px; padding: 1px 6px; font-size: 10px; font-weight: 700; background: var(--wf-fill); }
+
+@media print { body { padding: 8px; } }
