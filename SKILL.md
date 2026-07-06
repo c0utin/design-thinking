@@ -93,7 +93,7 @@ Goal: cheap, honest contact between each option and the users' reality.
 1. Pick 2–3 personas from `context.md` and 1–2 critical journeys (include one unhappy path: first visit, error recovery, or interruption).
 2. For each option × persona × journey, run a written walkthrough using [templates/simulation.md](templates/simulation.md): first-person narration, step by step, recording friction, hesitation, and failure points. Number outcomes `S1..Sn` — the WHY will cite them.
 3. Score each option against the rubric in [decision-criteria.md](decision-criteria.md): desirability / feasibility / viability, heuristics touched, accessibility, consistency with the ledger.
-4. **Optional wireframes** (recommended whenever options differ structurally, e.g. tab bar vs sidebar): generate one self-contained HTML file per option in `.design-thinking/previews/` using [wireframe-base.css](wireframe-base.css) (inline its full contents). Grayscale only, placeholder bars for text, annotation labels allowed and encouraged. No brand colors, no real typography, no visual polish — the user must react to structure, not styling. Open the previews for the user side by side.
+4. **Optional wireframes** (recommended whenever options differ structurally, e.g. tab bar vs sidebar): generate one self-contained HTML file per option in `.design-thinking/previews/`. Start from [wireframe-example.html](wireframe-example.html) — an openable two-option comparison with [wireframe-base.css](wireframe-base.css) already inlined — and swap in your options. Grayscale only, placeholder bars for text, annotation labels encouraged (put the WHY in them, citing `S#`/`H#`). No brand colors, no real typography, no visual polish — the user must react to structure, not styling. Open the previews for the user side by side.
 
 ## Phase 5: Crit Gate
 
@@ -132,3 +132,4 @@ Run all four checks on the leading option:
 | [templates/simulation.md](templates/simulation.md) | Persona × journey walkthrough sheet | Phase 4 |
 | [templates/decision-record.md](templates/decision-record.md) | The WHY-first DDR template | Phase 6 |
 | [wireframe-base.css](wireframe-base.css) | Grayscale low-fi wireframe kit — inline in full into every preview | Phase 4 previews |
+| [wireframe-example.html](wireframe-example.html) | Openable two-option wireframe with the CSS inlined — copy as the Phase 4 starting point | Phase 4 previews |

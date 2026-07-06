@@ -1,6 +1,6 @@
 # design-thinking
 
-A coding-agent skill that turns UX/UI questions — "nav bar or not?", "modal or inline?", "why do we even have this sidebar?" — into evidence-cited **Design Decision Records (DDRs)**. The deliverable is not the chosen option; it is the **WHY**: numbered claims, each citing a usability heuristic (`H#`), a simulation outcome (`S#`), a project principle (`P#`), or an evidence class (`E#`). Taste is not a citation. Decisions stay consistent across a project via a per-project ledger (`.design-thinking/`) that every run reads before reasoning. Packaged as a **Claude Code plugin** (see [Repository layout](#repository-layout)); the skill's [`SKILL.md`](design-thinking/skills/design-thinking/SKILL.md) is plain Markdown, readable by any agent with filesystem access.
+A Claude Code (and general-purpose agent) **skill** that turns UX/UI questions — "nav bar or not?", "modal or inline?", "why do we even have this sidebar?" — into evidence-cited **Design Decision Records (DDRs)**. The deliverable is not the chosen option; it is the **WHY**: numbered claims, each citing a usability heuristic (`H#`), a simulation outcome (`S#`), a project principle (`P#`), or an evidence class (`E#`). Taste is not a citation. Decisions stay consistent across a project via a per-project ledger (`.design-thinking/`) that every run reads before reasoning. The whole skill is plain Markdown — [`SKILL.md`](SKILL.md) plus reference docs — readable by any agent with filesystem access.
 
 ## How it works
 
@@ -68,52 +68,49 @@ Every run starts by reading `context.md`, `principles.md`, and all DDR titles + 
 
 ## Repository layout
 
-This repository is a **Claude Code plugin marketplace** that ships a single plugin, `design-thinking`. Claude Code discovers everything through two manifests: `marketplace.json` at the repo root lists the plugin (this is what `/plugin marketplace add` reads), and the plugin's own `plugin.json` declares its identity. The skill is then auto-discovered from the plugin's `skills/` directory — every subdirectory containing a `SKILL.md` loads automatically.
+This repository **is** the skill: the repo root is the skill directory. There is no plugin or marketplace wrapper — just `SKILL.md` (the entry point Claude reads first) and the reference docs it pulls in per phase. Drop this folder into any skills directory Claude Code scans and it auto-loads; the `name` in `SKILL.md`'s frontmatter (`design-thinking`) is the skill's identity.
 
 ```
-design-thinking/                          # marketplace repo root (github.com/c0utin/design-thinking)
-├── .claude-plugin/
-│   └── marketplace.json                  # lists the plugin(s); enables `/plugin marketplace add`
-├── design-thinking/                      # the plugin  (marketplace.json → source: ./design-thinking)
-│   ├── .claude-plugin/
-│   │   └── plugin.json                   # plugin manifest: name, version, description
-│   └── skills/
-│       └── design-thinking/              # the skill (auto-discovered via its SKILL.md)
-│           ├── SKILL.md                  # entry point: pipeline, modes, ledger contract
-│           ├── frameworks.md             # canonical models + criticisms-as-guardrails
-│           ├── methods.md                # Phase 1–3 toolbox (empathy maps, HMW, personas)
-│           ├── decision-criteria.md      # H1–H10, E1–E5, scoring rubric, blacklist
-│           ├── ui-patterns.md            # pattern catalog: wins-when / fails-when
-│           ├── wireframe-base.css        # grayscale low-fi preview kit
-│           └── templates/                # context-brief, principles, simulation, decision-record
+design-thinking/                  # the skill (repo root)
+├── SKILL.md                      # entry point: pipeline, modes, Weak-WHY blacklist, ledger contract
+├── frameworks.md                 # canonical models + criticisms-as-guardrails
+├── methods.md                    # Phase 1–3 toolbox (empathy maps, HMW, personas, journeys)
+├── decision-criteria.md          # H1–H10, E1–E5, scoring rubric, citation format
+├── ui-patterns.md                # pattern catalog: wins-when / fails-when per decision family
+├── wireframe-base.css            # grayscale low-fi preview kit
+├── wireframe-example.html        # openable two-option wireframe (CSS inlined) — Phase 4 starting point
+├── templates/                    # context-brief, principles, simulation, decision-record
 ├── README.md
 └── LICENSE
 ```
 
-All skill content lives inside the plugin; there are no duplicated copies at the repo root. Component directories (`skills/`) sit at the plugin root, never inside `.claude-plugin/`.
+`SKILL.md` links to the reference docs with plain relative paths, so the folder works unchanged wherever it lands.
 
 ## Installation
 
-### As a Claude Code plugin
+### Claude Code (auto-loaded skill)
 
-```
-/plugin marketplace add https://github.com/c0utin/design-thinking
-/plugin install design-thinking@design-thinking
-```
-
-Claude Code namespaces plugin skills, so the installed skill is invoked as `/design-thinking:design-thinking`.
-
-### Manual (any agent with filesystem access)
+Put the skill folder in a skills directory Claude Code scans; it then activates automatically whenever a request matches the description (a UX/UI decision). Skills are model-invoked, not slash commands — there is nothing to type.
 
 ```sh
-# copy the skill into your user skills dir
-src=design-thinking/skills/design-thinking
-mkdir -p ~/.claude/skills/design-thinking/templates
-cp "$src"/*.md "$src"/wireframe-base.css ~/.claude/skills/design-thinking/
-cp "$src"/templates/* ~/.claude/skills/design-thinking/templates/
+# personal — available in every project
+git clone https://github.com/c0utin/design-thinking ~/.claude/skills/design-thinking
+
+# or project-local — checked in with one repo
+git clone https://github.com/c0utin/design-thinking .claude/skills/design-thinking
 ```
 
-Any agent that reads `SKILL.md` gets the full pipeline; the reference docs are loaded per phase (progressive disclosure), so nothing else is required up front.
+Update later with `git -C ~/.claude/skills/design-thinking pull`.
+
+### Any agent with filesystem access
+
+Point the agent at `SKILL.md`. It carries the full pipeline; the reference docs load per phase (progressive disclosure), so nothing else is required up front. To vendor it into another project without git:
+
+```sh
+mkdir -p <dest>/design-thinking
+cp -r SKILL.md frameworks.md methods.md decision-criteria.md ui-patterns.md \
+      wireframe-base.css templates <dest>/design-thinking/
+```
 
 ## Design notes
 
